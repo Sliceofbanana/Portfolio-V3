@@ -36,7 +36,7 @@ export const services = [
       ["Care plans", "Updates, backups, uptime monitoring and small changes every month."],
     ],
     stack: ["WordPress", "Elementor", "WooCommerce", "Odoo", "Hostinger", "cPanel"],
-    projects: ["mqprints", "spine"],
+    projects: ["magis-realty", "mqprints"],
   },
   {
     slug: "e-commerce",

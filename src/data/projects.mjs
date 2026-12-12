@@ -15,10 +15,53 @@ const tags = (list) => `<div class="tags">${list.map((t) => `<span class="tag">$
 
 export const projects = [
   {
+    slug: "magis-realty",
+    owner: "Magis Realty & Brokerage",
+    owns: "website, portal and brand",
+    feature: { order: 1, kind: "Real estate website + agent portal", role: "WordPress build, portal, launch", stack: ["WordPress", "PHP", "Custom plugins", "MySQL", "REST API"] },
+    title: "Magis Realty & Brokerage",
+    short: "Magis Realty",
+    blurb: "WordPress · Listings, agents &amp; brokerage portal",
+    tagline: "Real estate website + agent portal",
+    image: "Image/magis-home.jpg",
+    alt: "Magis Realty & Brokerage website home page with property search",
+    categories: ["development", "applications"],
+    kindLabel: "Website + portal",
+    featured: true,
+    caseStudy: {
+      subtitle: "A hand-coded WordPress website and agent portal for a Cebu real estate brokerage, from property search to commissions.",
+      live: "https://magisrealtyph.com/",
+      stats: [["23", "Portal pages for agents, brokers and staff"], ["4", "Roles with per-person permissions"], ["3", "Custom theme and plugins, no page builders"], ["3 weeks", "From first commit to launch"]],
+      story: {
+        headline: "Bringing a Cebu brokerage's website and agent portal onto WordPress",
+        services: "Website Development • Agent Portal • Listings &amp; Leads • Launch &amp; Hosting",
+        sections: [
+          ["Project Overview", `<p>Magis Realty &amp; Brokerage is a Cebu real estate brokerage serving OFWs, investors and families. I rebuilt its website and agent portal on WordPress and launched it at magisrealtyph.com, so buyers can search listings and reach an agent, and the team can run its leads, sales and commissions from one place.</p>`],
+          ["The Challenge", `<p>The site and portal ran as a custom Next.js app. Magis needed them on WordPress without losing anything: the same look, the same addresses, the same roles and the same rules for leads, sales and commissions. It also needed what the original never had, like agent profiles, a blog and a proper sign-in flow.</p>`],
+          ["My Role", `<p>I owned the build from start to launch:</p>
+                        <ul><li>Reading the original app for its roles, rules, emails and design</li><li>Building a classic theme that matches the live site page for page</li><li>Building the core plugin for listings, leads, sales, commissions and the REST API</li><li>Rebuilding the agent portal as its own plugin</li><li>Launching on Hostinger, with email, backups and security monitoring</li></ul>`],
+          ["The Process", `<ul><li><strong>Match what exists.</strong> Every public page reuses the live site's markup and stylesheet, so nothing looked different to visitors.</li><li><strong>Keep the rules in one place.</strong> The theme only shows data. All listings, leads and commission rules live in the core plugin.</li><li><strong>Show it before building extras.</strong> I shared a build plan page so Magis could approve or skip each new feature.</li><li><strong>Ship in versions.</strong> The portal went from 1.0 to 2.8 in small, named releases, each one tested on the live hosting.</li></ul>`],
+          ["The Solution", cols([
+            ["Public website", ["Property search by region, type, price, beds and amenities, with a map view", "Agent directory and profile pages with inquiries routed to each agent", "Saved properties, blog, careers, FAQs and legal pages"]],
+            ["Agent portal", ["Today view, leads Kanban from New to Won, and viewing requests", "Sales recorded once, with commissions that follow a fixed set of steps", "Leaderboard, monthly badges, quotas and a monthly summary email"]],
+            ["Running the office", ["Four roles (Administrator, Broker, Agent, Marketing) with per-person overrides", "Approval gate for new agents, teams, attendance and documents", "Activity log, health checks, backups and alerts by email"]],
+            ["Under the hood", ["Hand-coded theme and two plugins, no page builders", "REST API with nonces, ownership checks and rate limits", "SEO tags, schema and a clean sitemap on every page"]],
+          ]) + `<h4>Built with</h4>` + tags(["WordPress 6", "PHP 8.1", "MySQL", "REST API", "Tailwind CSS", "JavaScript", "WP-CLI", "Hostinger"])],
+          ["Results &amp; Learnings", `<p>Magis Realty is live on WordPress at magisrealtyph.com, about three weeks after the first commit. Buyers search listings and reach agents directly, and the team works from one portal for leads, sales, commissions and attendance.</p>
+                        <p><strong>What I learned:</strong> when moving a working system, matching it exactly comes first. Once nothing was lost, it was easy to add what the client actually asked for.</p>`],
+        ],
+      },
+      gallery: [
+        ["Image/magis-properties.jpg", "Properties page, with filters, a map view and saved properties"],
+        ["Image/magis-login.jpg", "Agent portal sign-in, where agents, brokers and staff manage leads, sales and commissions"],
+      ],
+    },
+  },
+  {
     slug: "mqprints",
     owner: "MQ Printing Services",
     owns: "website, portal and brand",
-    feature: { order: 1, kind: "Website + order system", role: "Full ownership", stack: ["WordPress", "PHP", "Custom plugin", "MySQL"] },
+    feature: { order: 2, kind: "Website + order system", role: "Full ownership", stack: ["WordPress", "PHP", "Custom plugin", "MySQL"] },
     title: "MQ Printing Services",
     blurb: "WordPress · Custom portal, ordering & quotes",
     tagline: "WordPress site + custom ordering plugin",
@@ -56,10 +99,54 @@ export const projects = [
     },
   },
   {
+    slug: "wl-construction",
+    owner: "WL Construction",
+    feature: { order: 3, kind: "Brand identity + company profile", role: "Design consultant", stack: [] },
+    title: "WL Construction",
+    blurb: "Brand identity · Construction",
+    tagline: "Brand guidelines + company profile",
+    image: "Image/design/wlc-cover.webp",
+    alt: "WL Construction brand guidelines cover",
+    categories: ["design", "branding"],
+    caseStudy: {
+      subtitle: "Brand guidelines and a company profile for a Cebu builder, from the logo to the materials clients see.",
+      live: null,
+      story: {
+        headline: "Giving a Cebu builder a brand as solid as its work",
+        services: "Brand Identity • Graphic Design • Company Profile • Social Media",
+      },
+      gallery: [
+        ["Image/design/wlc-logo.webp", "Primary logo: a W shaped like a roof over a small window"],
+        ["Image/design/wlc-logo-variations.webp", "Logo variations for different backgrounds"],
+        ["Image/design/wlc-colour.webp", "Colour palette: deep navy, construction gold, soft white and charcoal grey"],
+        ["Image/design/wlc-profile.webp", "Company profile cover"],
+        ["Image/design/wlc-services.webp", "Company profile: services offered"],
+        ["Image/design/wlc-project.webp", "Company profile: project showcase"],
+        ["Image/design/wlc-business-card.webp", "Business cards"],
+      ],
+      sections: [
+        ["Project Overview", `<p>WL Construction is a Cebu builder working on residential, commercial and institutional developments. As design consultant through Project SNGDNN, I created its brand guidelines and the company materials built from them.</p>`],
+        ["The Challenge", `<p>A builder earns work on trust, and clients form an opinion from everything they see before a project starts. WL Construction needed one clear identity that could carry across its logo, company profile, social media and business cards, and present services from residential builds to interior fit-outs in a consistent way.</p>`],
+        ["My Role", `<p>Design consultant through Project SNGDNN, in 2026:</p>
+          <ul><li>Designing the logo and its variations</li><li>Setting the colours, typography, pattern and imagery direction</li><li>Putting it all together as brand guidelines</li><li>Designing the company profile</li><li>Applying the brand to social posts and business cards</li></ul>`],
+        ["The Process", `<ul><li><strong>Start with the mark.</strong> The logo is a W shaped like a roof over a small window, so it reads as a builder at a glance.</li><li><strong>Build the system.</strong> Navy and construction gold, Inter for type, a repeating W pattern and a direction for imagery.</li><li><strong>Document the rules.</strong> The brand guidelines show how each element should be used.</li><li><strong>Apply it everywhere.</strong> The profile, social posts and business cards were all built from that system.</li></ul>`],
+        ["The Solution", cols([
+          ["Brand identity", ["Primary logo and variations", "Works on gold, navy and white backgrounds"]],
+          ["Visual system", ["Colour palette and typography", "Repeating W pattern and imagery direction"]],
+          ["Company profile", ["Six service areas, each with its own photo", "Project showcases of completed work"]],
+          ["Everyday materials", ["Social media posts, including hiring", "Business cards"]],
+        ])],
+        ["Results &amp; Learnings", `<ul><li><strong>One consistent identity</strong> across the logo, profile, social posts and business cards.</li><li><strong>A company profile ready to present</strong> to prospective clients.</li><li><strong>A reusable system</strong> that future materials can follow.</li></ul>
+          <p><strong>What I learned:</strong> a logo is only the start. The real value is in the rules that keep every later piece looking like the same company.</p>
+          <p><a class="inline more-link" href="{{ROOT}}brand/wl-construction.html">Open the WL Construction brand kit →</a></p>`],
+      ],
+    },
+  },
+  {
     slug: "atms",
     owner: "Agila Tax Management Services",
     owns: "platform and brand",
-    feature: { order: 5, kind: "Operations platform", role: "Lead developer", stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"] },
+    feature: { order: 6, kind: "Operations platform", role: "Lead developer", stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"] },
     title: "ATMS — Agila Tax Management System",
     short: "ATMS — Agila",
     blurb: "Enterprise operations platform · Next.js + Prisma + PostgreSQL",
@@ -128,50 +215,6 @@ export const projects = [
     kit: "brand/agila.html",
   },
   {
-    slug: "wl-construction",
-    owner: "WL Construction",
-    feature: { order: 2, kind: "Brand identity + company profile", role: "Design consultant", stack: [] },
-    title: "WL Construction",
-    blurb: "Brand identity · Construction",
-    tagline: "Brand guidelines + company profile",
-    image: "Image/design/wlc-cover.webp",
-    alt: "WL Construction brand guidelines cover",
-    categories: ["design", "branding"],
-    caseStudy: {
-      subtitle: "Brand guidelines and a company profile for a Cebu builder, from the logo to the materials clients see.",
-      live: null,
-      story: {
-        headline: "Giving a Cebu builder a brand as solid as its work",
-        services: "Brand Identity • Graphic Design • Company Profile • Social Media",
-      },
-      gallery: [
-        ["Image/design/wlc-logo.webp", "Primary logo: a W shaped like a roof over a small window"],
-        ["Image/design/wlc-logo-variations.webp", "Logo variations for different backgrounds"],
-        ["Image/design/wlc-colour.webp", "Colour palette: deep navy, construction gold, soft white and charcoal grey"],
-        ["Image/design/wlc-profile.webp", "Company profile cover"],
-        ["Image/design/wlc-services.webp", "Company profile: services offered"],
-        ["Image/design/wlc-project.webp", "Company profile: project showcase"],
-        ["Image/design/wlc-business-card.webp", "Business cards"],
-      ],
-      sections: [
-        ["Project Overview", `<p>WL Construction is a Cebu builder working on residential, commercial and institutional developments. As design consultant through Project SNGDNN, I created its brand guidelines and the company materials built from them.</p>`],
-        ["The Challenge", `<p>A builder earns work on trust, and clients form an opinion from everything they see before a project starts. WL Construction needed one clear identity that could carry across its logo, company profile, social media and business cards, and present services from residential builds to interior fit-outs in a consistent way.</p>`],
-        ["My Role", `<p>Design consultant through Project SNGDNN, in 2026:</p>
-          <ul><li>Designing the logo and its variations</li><li>Setting the colours, typography, pattern and imagery direction</li><li>Putting it all together as brand guidelines</li><li>Designing the company profile</li><li>Applying the brand to social posts and business cards</li></ul>`],
-        ["The Process", `<ul><li><strong>Start with the mark.</strong> The logo is a W shaped like a roof over a small window, so it reads as a builder at a glance.</li><li><strong>Build the system.</strong> Navy and construction gold, Inter for type, a repeating W pattern and a direction for imagery.</li><li><strong>Document the rules.</strong> The brand guidelines show how each element should be used.</li><li><strong>Apply it everywhere.</strong> The profile, social posts and business cards were all built from that system.</li></ul>`],
-        ["The Solution", cols([
-          ["Brand identity", ["Primary logo and variations", "Works on gold, navy and white backgrounds"]],
-          ["Visual system", ["Colour palette and typography", "Repeating W pattern and imagery direction"]],
-          ["Company profile", ["Six service areas, each with its own photo", "Project showcases of completed work"]],
-          ["Everyday materials", ["Social media posts, including hiring", "Business cards"]],
-        ])],
-        ["Results &amp; Learnings", `<ul><li><strong>One consistent identity</strong> across the logo, profile, social posts and business cards.</li><li><strong>A company profile ready to present</strong> to prospective clients.</li><li><strong>A reusable system</strong> that future materials can follow.</li></ul>
-          <p><strong>What I learned:</strong> a logo is only the start. The real value is in the rules that keep every later piece looking like the same company.</p>
-          <p><a class="inline more-link" href="{{ROOT}}brand/wl-construction.html">Open the WL Construction brand kit →</a></p>`],
-      ],
-    },
-  },
-  {
     slug: "sngdnn-brand",
     title: "Project SNGDNN — Brand Kit",
     blurb: "My studio's own identity and design system",
@@ -185,7 +228,7 @@ export const projects = [
     slug: "bodega",
     owner: "Bodega Coworking Café",
     via: "Boombox Marketing",
-    feature: { order: 3, kind: "Brand website + booking platform", role: "Concept, design, full-stack build, deployment", stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Figma"] },
+    feature: { order: 4, kind: "Brand website + booking platform", role: "Concept, design, full-stack build, deployment", stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Figma"] },
     title: "Bodega Coworking Café",
     blurb: "Design + development · Booking & payments",
     tagline: "Brand-led site + bookings",
@@ -265,7 +308,7 @@ export const projects = [
     slug: "acesphils",
     owner: "Acesphils Hardware",
     via: "Boombox Marketing",
-    feature: { order: 4, kind: "Retail website", role: "Design, development, deployment, maintenance", stack: [] },
+    feature: { order: 5, kind: "Retail website", role: "Design, development, deployment, maintenance", stack: [] },
     title: "Acesphils Hardware",
     blurb: "Web design · Retail",
     tagline: "Retail web design",
