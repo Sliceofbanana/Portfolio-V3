@@ -18,7 +18,7 @@ export const projects = [
     slug: "magis-realty",
     owner: "Magis Realty & Brokerage",
     owns: "website, portal and brand",
-    feature: { order: 1, kind: "Real estate website + agent portal", role: "WordPress build, portal, launch", stack: ["WordPress", "PHP", "Custom plugins", "MySQL", "REST API"] },
+    feature: { order: 1, kind: "Real estate website + agent portal", role: "Full build and launch", stack: ["WordPress", "PHP", "Custom plugins", "MySQL", "REST API"] },
     title: "Magis Realty & Brokerage",
     short: "Magis Realty",
     blurb: "WordPress · Listings, agents &amp; brokerage portal",
@@ -29,26 +29,26 @@ export const projects = [
     kindLabel: "Website + portal",
     featured: true,
     caseStudy: {
-      subtitle: "A hand-coded WordPress website and agent portal for a Cebu real estate brokerage, from property search to commissions.",
+      subtitle: "A real estate website and agent portal for a Cebu brokerage, from property search to commissions.",
       live: "https://magisrealtyph.com/",
-      stats: [["23", "Portal pages for agents, brokers and staff"], ["4", "Roles with per-person permissions"], ["3", "Custom theme and plugins, no page builders"], ["3 weeks", "From first commit to launch"]],
+      stats: [["23", "Portal pages for agents, brokers and staff"], ["4", "Roles with per-person permissions"], ["13", "API routes behind the site and portal"], ["3", "Custom theme and plugins, no page builders"]],
       story: {
-        headline: "Bringing a Cebu brokerage's website and agent portal onto WordPress",
+        headline: "Building a Cebu brokerage's website and agent portal",
         services: "Website Development • Agent Portal • Listings &amp; Leads • Launch &amp; Hosting",
         sections: [
-          ["Project Overview", `<p>Magis Realty &amp; Brokerage is a Cebu real estate brokerage serving OFWs, investors and families. I rebuilt its website and agent portal on WordPress and launched it at magisrealtyph.com, so buyers can search listings and reach an agent, and the team can run its leads, sales and commissions from one place.</p>`],
-          ["The Challenge", `<p>The site and portal ran as a custom Next.js app. Magis needed them on WordPress without losing anything: the same look, the same addresses, the same roles and the same rules for leads, sales and commissions. It also needed what the original never had, like agent profiles, a blog and a proper sign-in flow.</p>`],
+          ["Project Overview", `<p>Magis Realty &amp; Brokerage is a Cebu real estate brokerage serving OFWs, investors and families. I built its website and agent portal, live at magisrealtyph.com, so buyers can search listings and reach an agent, and the team can run its leads, sales and commissions from one place.</p>`],
+          ["The Challenge", `<p>A brokerage lives on two things: buyers finding the right property, and agents following up fast. Magis needed a website that shows its listings and agents clearly, and behind it a portal where every inquiry reaches the right agent and every sale and commission is recorded the same way. Different people needed different access, from agents to brokers to the office admin.</p>`],
           ["My Role", `<p>I owned the build from start to launch:</p>
-                        <ul><li>Reading the original app for its roles, rules, emails and design</li><li>Building a classic theme that matches the live site page for page</li><li>Building the core plugin for listings, leads, sales, commissions and the REST API</li><li>Rebuilding the agent portal as its own plugin</li><li>Launching on Hostinger, with email, backups and security monitoring</li></ul>`],
-          ["The Process", `<ul><li><strong>Match what exists.</strong> Every public page reuses the live site's markup and stylesheet, so nothing looked different to visitors.</li><li><strong>Keep the rules in one place.</strong> The theme only shows data. All listings, leads and commission rules live in the core plugin.</li><li><strong>Show it before building extras.</strong> I shared a build plan page so Magis could approve or skip each new feature.</li><li><strong>Ship in versions.</strong> The portal went from 1.0 to 2.8 in small, named releases, each one tested on the live hosting.</li></ul>`],
+                        <ul><li>Planning the site, portal, roles and business rules with the client</li><li>Building the public website, page by page</li><li>Building the core plugin for listings, leads, sales, commissions and the API</li><li>Building the agent portal for agents, brokers and staff</li><li>Launching on Hostinger, with email, backups and security monitoring</li></ul>`],
+          ["The Process", `<ul><li><strong>Start with the rules.</strong> Roles, lead stages, commission steps and badges were agreed before any screen was built.</li><li><strong>Keep the rules in one place.</strong> The theme only shows data. All listings, leads and commission rules live in the core plugin.</li><li><strong>Show it before building extras.</strong> I shared a build plan page so Magis could approve or skip each new feature.</li><li><strong>Ship in versions.</strong> The portal grew in small, named releases, each one tested on the live hosting.</li></ul>`],
           ["The Solution", cols([
             ["Public website", ["Property search by region, type, price, beds and amenities, with a map view", "Agent directory and profile pages with inquiries routed to each agent", "Saved properties, blog, careers, FAQs and legal pages"]],
             ["Agent portal", ["Today view, leads Kanban from New to Won, and viewing requests", "Sales recorded once, with commissions that follow a fixed set of steps", "Leaderboard, monthly badges, quotas and a monthly summary email"]],
             ["Running the office", ["Four roles (Administrator, Broker, Agent, Marketing) with per-person overrides", "Approval gate for new agents, teams, attendance and documents", "Activity log, health checks, backups and alerts by email"]],
             ["Under the hood", ["Hand-coded theme and two plugins, no page builders", "REST API with nonces, ownership checks and rate limits", "SEO tags, schema and a clean sitemap on every page"]],
           ]) + `<h4>Built with</h4>` + tags(["WordPress 6", "PHP 8.1", "MySQL", "REST API", "Tailwind CSS", "JavaScript", "WP-CLI", "Hostinger"])],
-          ["Results &amp; Learnings", `<p>Magis Realty is live on WordPress at magisrealtyph.com, about three weeks after the first commit. Buyers search listings and reach agents directly, and the team works from one portal for leads, sales, commissions and attendance.</p>
-                        <p><strong>What I learned:</strong> when moving a working system, matching it exactly comes first. Once nothing was lost, it was easy to add what the client actually asked for.</p>`],
+          ["Results &amp; Learnings", `<p>Magis Realty is live at magisrealtyph.com. Buyers search listings and reach agents directly, and the team works from one portal for leads, sales, commissions and attendance.</p>
+                        <p><strong>What I learned:</strong> settling the business rules first made everything after it simpler. Once roles and commission steps were clear, each screen was just a way to show them.</p>`],
         ],
       },
       gallery: [
