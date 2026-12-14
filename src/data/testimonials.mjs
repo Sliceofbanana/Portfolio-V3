@@ -12,6 +12,8 @@ export const testimonials = [
     project: "mqprints",
     logo: "Image/clients/mq.webp",
     confirmed: true,
+    // Short line pulled from the quote for the homepage headline
+    highlight: "More than a service provider, Genesis felt like a real partner.",
     quote:
       "Working with Genesis made it easy to express my vision for MQ Prints. He provided clear layouts, kept me updated in every phase, and suggested great improvements where I needed help. My website now runs smoothly and is truly one-of-a-kind in the printing industry - as far as I know, it's among the first of its kind and revolutionary for the business. I feel confident and proud to share it with customers. More than a service provider, Genesis felt like a real partner. Highly recommended!",
   },
@@ -22,6 +24,7 @@ export const testimonials = [
     logo: "Image/clients/wl-construction.png",
     logoFit: "contain",
     confirmed: true,
+    highlight: "It far exceeded my expectations!",
     quote:
       "I am extremely satisfied with Genesis Jr's service, it far exceeded my expectations! He brought my vision for my company branding to life, from the logo, color palette, and typography to the layout. The multiple options he provided were a huge help, along with his expert insights and opinions on our choices. The best part is he even included a roadmap as a bonus. Highly recommended if you want top-quality branding!",
   },

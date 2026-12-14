@@ -490,6 +490,214 @@
     });
   });
 
+  /* Homepage hero: animated showcase -------------------------------------------
+     Tabs (ARIA pattern) switch projects; with motion allowed they also autoplay,
+     the window tilts with the pointer, a code card types a snippet per project,
+     and a dot grid behind the hero glows around the pointer. */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  $$("[data-showcase]").forEach((box) => {
+    const tabs = $$('[role="tab"]', box);
+    const pause = box.querySelector(".lp-show-pause");
+    const code = box.querySelector(".lp-code");
+    const codeEl = code && code.querySelector("code");
+    const fileEl = code && code.querySelector(".lp-code-file");
+    const windowEl = box.querySelector(".lp-show-window");
+    const stage = box.querySelector(".lp-show-stage");
+
+    // Illustrative snippets, one per project: [class, text] tokens
+    const snippets = {
+      "show-magis": ["listings.php", [["c", "// Property search with filters\n"], ["f", "$listings"], ["", " = "], ["k", "new"], ["", " WP_Query([\n  "], ["s", "'post_type'"], ["", " => "], ["s", "'property'"], ["", ",\n  "], ["s", "'meta_query'"], ["", " => "], ["f", "$filters"], ["", ",\n]);"]]],
+      "show-mq": ["orders.php", [["c", "// Tell the team about every new order\n"], ["f", "add_action"], ["", "("], ["s", "'mq_order_created'"], ["", ", "], ["k", "function"], ["", " ($order) {\n  "], ["f", "notify_team"], ["", "($order);\n});"]]],
+      "show-atms": ["clients.ts", [["k", "const"], ["", " clients = "], ["k", "await"], ["", " prisma.client."], ["f", "findMany"], ["", "({\n  where: { status: "], ["s", '"active"'], ["", " },\n  include: { filings: "], ["k", "true"], ["", " },\n});"]]],
+    };
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const paint = (tokens, n) => {
+      let html = "";
+      for (const [cls, text] of tokens) {
+        if (n <= 0) break;
+        const part = esc(text.slice(0, n));
+        n -= text.length;
+        html += cls ? `<span class="${cls}">${part}</span>` : part;
+      }
+      return html;
+    };
+    let typing;
+    const type = (panelId) => {
+      if (!codeEl || !snippets[panelId]) return;
+      const [file, tokens] = snippets[panelId];
+      const total = tokens.reduce((sum, [, t]) => sum + t.length, 0);
+      clearInterval(typing);
+      fileEl.textContent = file;
+      code.classList.remove("is-done");
+      if (reduceMotion) { codeEl.innerHTML = paint(tokens, total); code.classList.add("is-done"); return; }
+      let n = 0;
+      typing = setInterval(() => {
+        n += 1;
+        codeEl.innerHTML = paint(tokens, n);
+        if (n >= total) { clearInterval(typing); code.classList.add("is-done"); }
+      }, 22);
+    };
+
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      type(tab.getAttribute("aria-controls"));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+        else if (e.key === "Home") { e.preventDefault(); select(tabs[0], true); }
+        else if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
+    select(tabs[0]);
+
+    if (reduceMotion) return;
+
+    // Autoplay: the progress bar's CSS animation ends → next project. Pauses on hover, focus, or the button.
+    box.classList.add("is-auto");
+    box.addEventListener("animationend", (e) => {
+      if (e.animationName !== "lp-progress") return;
+      const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      select(tabs[(i + 1) % tabs.length]);
+    });
+    if (pause) pause.addEventListener("click", () => {
+      const paused = box.classList.toggle("is-paused");
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    });
+
+    // 3D tilt following the pointer (mouse and trackpad only)
+    if (finePointer && stage && windowEl) {
+      stage.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        windowEl.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+        windowEl.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+      });
+      stage.addEventListener("pointerleave", () => {
+        windowEl.style.setProperty("--ry", "0deg");
+        windowEl.style.setProperty("--rx", "0deg");
+      });
+    }
+  });
+
+  // Inner pages get the same dot grid behind their hero (not the paper Design page)
+  if (!document.body.classList.contains("theme-paper")) {
+    $$(".page-hero, .xp-hero, .ab-hero").forEach((hero) => {
+      if (hero.querySelector(".lp-hero-grid-bg")) return;
+      const c = document.createElement("canvas");
+      c.className = "lp-hero-grid-bg";
+      c.setAttribute("aria-hidden", "true");
+      hero.prepend(c);
+    });
+  }
+
+  // Dot grid behind the hero; dots near the pointer brighten to the accent
+  $$(".lp-hero-grid-bg").forEach((canvas) => {
+    const hero = canvas.parentElement;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const GAP = 28, REACH = 180;
+    let w = 0, h = 0, px = -9999, py = -9999, frame = 0;
+    const draw = () => {
+      frame = 0;
+      ctx.clearRect(0, 0, w, h);
+      for (let y = GAP / 2; y < h; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const d = Math.hypot(x - px, y - py);
+          const t = d < REACH ? 1 - d / REACH : 0;
+          ctx.fillStyle = t ? `rgba(255, 90, 31, ${0.08 + t * 0.55})` : "rgba(239, 236, 228, 0.07)";
+          ctx.beginPath();
+          ctx.arc(x, y, 1 + t * 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      queue();
+    };
+    resize();
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(hero);
+    if (reduceMotion || !finePointer) return;
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      queue();
+    });
+    hero.addEventListener("pointerleave", () => { px = py = -9999; queue(); });
+  });
+
+  /* Homepage CTA: copy the email address ------------------------------------ */
+  $$("[data-copy-email]").forEach((btn) => {
+    const status = btn.parentElement.querySelector('[role="status"]');
+    let timer;
+    btn.addEventListener("click", () => {
+      const done = () => {
+        btn.textContent = "Copied";
+        btn.classList.add("is-done");
+        if (status) status.textContent = "Email address copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("is-done"); if (status) status.textContent = ""; }, 2000);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copyEmail).then(done, () => {});
+    });
+  });
+
+  /* Homepage Recent work: numbers count up when the card scrolls in ---------- */
+  const countUp = (el) => {
+    const end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const t0 = performance.now(), dur = 1200;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * eased) + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const counters = $$("[data-count]");
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    counters.forEach((el) => (el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || "")));
+    const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    counters.forEach((el) => cio.observe(el));
+  }
+
+  // "View" bubble that follows the pointer over project cards
+  const workGrid = document.querySelector(".lp-work-grid");
+  if (workGrid && finePointer && !reduceMotion) {
+    const bubble = document.createElement("span");
+    bubble.className = "lp-cursor";
+    bubble.setAttribute("aria-hidden", "true");
+    bubble.textContent = "View";
+    document.body.append(bubble);
+    workGrid.classList.add("has-cursor");
+    workGrid.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".lp-work");
+      bubble.classList.toggle("is-on", !!card);
+      bubble.style.setProperty("--x", `${e.clientX}px`);
+      bubble.style.setProperty("--y", `${e.clientY}px`);
+    });
+    workGrid.addEventListener("pointerleave", () => bubble.classList.remove("is-on"));
+  }
+
   /* Brand kits: tap a swatch or token block to copy it --------------------- */
   const bkToast = document.querySelector(".bk-toast");
   if (bkToast) {

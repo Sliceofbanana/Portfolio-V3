@@ -6,6 +6,7 @@
  *
  * Reads   src/partials/*.html      shared chrome (footer, form, modals, CTA)
  *         src/pages/*.html         → /<name>.html
+ *         src/pages/{brand,services,guides}/*.html → /<dir>/<name>.html
  *         src/data/projects.mjs    → /work/<slug>.html case studies + project grids
  *         src/data/services.mjs    → /services/<slug>.html + header dropdown
  *         src/data/testimonials.mjs  client quotes
@@ -21,6 +22,7 @@
  *   {{FORM Source Value}}     the intake form, tagged with its source
  *   {{PROJECTS all|featured}} project cards
  *   {{SERVICES}}              service cards linking to each service page
+ *   {{WORK_LIST}}             homepage: top 3 featured projects as minimal image cards
  *   {{TESTIMONIALS}}          "What clients say" section (confirmed quotes only)
  *   {{PROJECT_COUNT}}         e.g. "8"
  *   {{YEAR}}                  current year
@@ -152,6 +154,45 @@ function featureList() {
     .join("\n\n                ");
 }
 
+// Homepage "Selected work", minimal: the top 3 by feature.order as plain image cards
+// Homepage "Recent work": four projects in a bento grid, each led by its real numbers
+// (taken from the case studies; they count up on scroll in assets/site.js)
+const WORK_PICKS = ["magis-realty", "mqprints", "atms", "wl-construction"];
+const WORK_HIGHLIGHTS = {
+  "magis-realty": [["23", "portal pages"], ["4", "user roles"]],
+  mqprints: [["+153%", "Google clicks in 28 days"], ["+93%", "Google impressions"]],
+  atms: [["146", "screens"], ["261", "API endpoints"]],
+};
+const WORK_TAGS = { "wl-construction": ["Logo", "Colour palette", "Company profile"] };
+function workList() {
+  const list = WORK_PICKS.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
+  const count = (v) => {
+    const m = /^([^\d]*)(\d+)(.*)$/.exec(v);
+    return m ? `<b data-count="${m[2]}" data-prefix="${m[1]}" data-suffix="${m[3]}">${v}</b>` : `<b>${v}</b>`;
+  };
+  return `<div class="lp-work-grid">\n${list
+    .map((p, i) => {
+      const href = p.caseStudy ? caseHref(p) : p.href;
+      const summary = p.caseStudy ? p.caseStudy.subtitle : p.blurb;
+      const hi = WORK_HIGHLIGHTS[p.slug];
+      const extra = hi
+        ? `<span class="lp-work-stats">${hi.map(([n, l]) => `<span>${count(n)}<small>${l}</small></span>`).join("")}</span>`
+        : WORK_TAGS[p.slug]
+          ? `<span class="lp-work-tags">${WORK_TAGS[p.slug].map((t) => `<span>${t}</span>`).join("")}</span>`
+          : "";
+      return `                    <a class="lp-work lp-work--${i + 1} reveal${i % 2 ? " reveal-d1" : ""}" href="${href}">
+                        <span class="lp-work-media"><img src="{{ROOT}}${p.heroImage || p.image}" alt="${esc(p.alt)}" loading="lazy" width="1600" height="1000"><span class="lp-work-kind">${p.feature.kind}</span></span>
+                        <span class="lp-work-body">
+                            <span class="lp-work-title">${p.title.replace(/ — .*/, "")}</span>
+                            <span class="lp-work-sum">${summary}</span>
+                            ${extra}
+                            <span class="lp-work-cta">${p.caseStudy ? "View case study" : "Visit site"} <span aria-hidden="true">›</span></span>
+                        </span>
+                    </a>`;
+    })
+    .join("\n")}\n                </div>`;
+}
+
 function serviceGrid() {
   return `<div class="services-grid">\n${services
     .map(
@@ -170,31 +211,41 @@ function serviceGrid() {
 function quoteCard(t, delay = 0, linkCase = true) {
   const p = linkCase && t.project && projects.find((x) => x.slug === t.project && x.caseStudy);
   const initials = t.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
-  return `<figure class="card quote reveal${delay ? ` reveal-d${delay}` : ""}">
-                        <span class="quote-mark" aria-hidden="true">“</span>
+  const avatar = t.logo
+    ? `<span class="lp-q-logo${t.logoFit === "contain" ? " lp-q-logo--contain" : ""}" aria-hidden="true"><img src="{{ROOT}}${t.logo}" alt="" width="56" height="56" loading="lazy"></span>`
+    : `<span class="lp-q-logo" aria-hidden="true">${initials}</span>`;
+  return `<figure class="lp-q reveal${delay ? ` reveal-d${delay}` : ""}">
+                        <span class="lp-q-mark" aria-hidden="true">“</span>
+                        ${t.highlight ? `<p class="lp-q-lead">${t.highlight}</p>` : ""}
                         <blockquote>${t.quote}</blockquote>
                         <figcaption>
-                            ${t.logo ? `<span class="quote-avatar quote-avatar--logo${t.logoFit === "contain" ? " quote-avatar--contain" : ""}" aria-hidden="true"><img src="{{ROOT}}${t.logo}" alt="" width="46" height="46" loading="lazy"></span>` : `<span class="quote-avatar" aria-hidden="true">${initials}</span>`}
-                            <span class="quote-who"><strong>${t.name}</strong><small>${t.role}</small></span>
-                            ${p ? `<a class="more-link" href="${caseHref(p)}">Case study →</a>` : ""}
+                            ${avatar}
+                            <span class="lp-q-who"><strong>${t.name}</strong><small>${t.role}</small></span>
                         </figcaption>
+                        ${p ? `<a class="lp-q-link" href="${caseHref(p)}">See the ${p.title.replace(/ — .*/, "").replace(/ Services$/, "")} project <span aria-hidden="true">›</span></a>` : ""}
                     </figure>`;
 }
 
 // The whole "What clients say" section — empty until at least one quote is confirmed
 function testimonialSection() {
   if (!testimonials.length) return "";
-  return `<section class="section">
-            <div class="container">
-                <div class="section-head reveal">
-                    <span class="eyebrow">Kind words</span>
-                    <h2>What clients say.</h2>
+  return `<section class="lp-section lp-quotes" aria-labelledby="quotes-title">
+            <div class="container lp-wrap">
+                <div class="lp-head">
+                    <h2 id="quotes-title" class="lp-h2">What clients say</h2>
+                    <p class="lp-head-sub">In their own words, from business owners in Cebu.</p>
                 </div>
-                <div class="quotes">
+                <div class="lp-q-grid">
                     ${testimonials.map((t, i) => quoteCard(t, i % 2)).join("\n                    ")}
                 </div>
             </div>
         </section>`;
+}
+
+// Wrap the number in a stat ("153%", "0 → 1") so assets/site.js can count it up; text that isn't a plain number stays as is
+function countNum(v) {
+  const m = /^([^\d]*)(\d+)([^\d]*)$/.exec(v);
+  return m ? `<span data-count="${m[2]}" data-prefix="${m[1]}" data-suffix="${m[3]}">${v}</span>` : v;
 }
 
 function caseStudyBody(p) {
@@ -202,7 +253,7 @@ function caseStudyBody(p) {
   const next = caseStudies[(caseStudies.indexOf(p) + 1) % caseStudies.length];
   const story = cs.story; // Story-style case study: headline, big numbers, then a short narrative
   const stats = cs.stats
-    ? `<div class="cs-stats${story ? " cs-stats--big" : ""}">${cs.stats.map(([n, l]) => `<div class="card"><strong class="grad-text">${n}</strong><span>${l}</span></div>`).join("")}</div>`
+    ? `<div class="cs-stats${story ? " cs-stats--big" : ""}">${cs.stats.map(([n, l]) => `<div class="card"><strong class="grad-text">${countNum(n)}</strong><span>${l}</span></div>`).join("")}</div>`
     : "";
   const gallery = cs.gallery
     ? `<section class="cs-section"><h3>${story ? "Screenshots" : "Inside the system"}</h3><div class="cs-gallery">${cs.gallery
@@ -366,6 +417,7 @@ function render(content, root) {
   html = html.replace(/\{\{PROJECTS (all|featured)\}\}/g, (_, w) => projectGrid(w));
   html = html.replace(/\{\{SERVICES\}\}/g, () => serviceGrid());
   html = html.replace(/\{\{FEATURES\}\}/g, () => featureList());
+  html = html.replace(/\{\{WORK_LIST\}\}/g, () => workList());
   html = html.replace(/\{\{TESTIMONIALS\}\}/g, () => testimonialSection());
   html = html.replace(/\{\{PROJECT_COUNT\}\}/g, `${projects.length}`);
   html = html.replace(/\{\{YEAR\}\}/g, String(new Date().getFullYear()));
@@ -410,7 +462,7 @@ function page({ title, description, nav, service, jsonld, urlPath, theme, ogImag
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ROOT}}assets/site.min.css">
     <link rel="stylesheet" href="{{ROOT}}assets/street.min.css">
     <script src="{{ROOT}}assets/boot.min.js"></script>
@@ -463,13 +515,18 @@ for (const f of fs.readdirSync(pagesDir).filter((f) => f.endsWith(".html"))) {
   write(f, page({ nav: name, ...meta, urlPath: name === "index" ? "/" : `/${name}` }, body));
 }
 
-// Brand kits for client branding work: src/pages/brand/<slug>.html → /brand/<slug>
-const brandDir = path.join(pagesDir, "brand");
-if (fs.existsSync(brandDir)) {
-  for (const f of fs.readdirSync(brandDir).filter((f) => f.endsWith(".html"))) {
+// Pages in subfolders: src/pages/<dir>/<slug>.html → /<dir>/<slug>
+//   brand/    brand kits for client branding work (highlight Work via "design")
+//   services/ hand-written service pages, e.g. local landing pages (next to the generated ones)
+//   guides/   long-form guides (pricing, hiring)
+const subDirs = { brand: "design", services: "services", guides: "services" };
+for (const [dir, nav] of Object.entries(subDirs)) {
+  const full = path.join(pagesDir, dir);
+  if (!fs.existsSync(full)) continue;
+  for (const f of fs.readdirSync(full).filter((f) => f.endsWith(".html"))) {
     const name = f.replace(/\.html$/, "");
-    const { meta, body } = parse(path.join(brandDir, f));
-    write(`brand/${f}`, page({ nav: "design", ...meta, urlPath: `/brand/${name}` }, body));
+    const { meta, body } = parse(path.join(full, f));
+    write(`${dir}/${f}`, page({ nav, ...meta, urlPath: `/${dir}/${name}` }, body));
   }
 }
 
