@@ -1,182 +1,247 @@
 <!-- meta {
-  "title": "Genesis Esdrilon Jr | Think Outside. Build Beyond.",
-  "description": "Genesis Esdrilon Jr — creative developer and digital solutions builder in Cebu, Philippines. Websites, systems and products, from first idea to launch and beyond.",
+  "title": "Genesis Esdrilon Jr | Freelance Full-Stack Web Developer in Cebu",
+  "description": "Freelance full-stack web developer in Cebu City, Philippines. Genesis Esdrilon Jr builds business websites, custom web apps and e-commerce with Next.js, Laravel and WordPress, from first idea to launch.",
   "nav": "home",
   "theme": "street",
   "jsonld": {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Genesis Esdrilon Jr",
-    "jobTitle": "Creative Developer",
-    "description": "Creative developer and digital solutions builder in Cebu: websites, systems and products from idea to launch.",
-    "url": "https://www.genesisjr.com",
-    "image": "https://www.genesisjr.com/Image/genesis.webp",
-    "email": "mailto:genesis.esdrilonjr@gmail.com",
-    "sameAs": ["https://www.linkedin.com/in/heeeeeeeeeeenesis/", "https://github.com/Sliceofbanana"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Cebu", "addressCountry": "PH" },
-    "alumniOf": "Cebu Technological University",
-    "knowsAbout": ["Web Development", "UI/UX Design", "Full-Stack Development", "Next.js", "React", "Laravel", "WordPress", "Graphic Design"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.genesisjr.com/#person",
+        "name": "Genesis Esdrilon Jr",
+        "alternateName": "Genesis Jr",
+        "jobTitle": "Freelance Full-Stack Web Developer",
+        "description": "Freelance full-stack web developer in Cebu City, Philippines, building websites, web applications and e-commerce with Next.js, Laravel and WordPress.",
+        "url": "https://www.genesisjr.com",
+        "image": "https://www.genesisjr.com/Image/genesis.webp",
+        "email": "mailto:genesis.esdrilonjr@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/heeeeeeeeeeenesis/", "https://github.com/Sliceofbanana"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Cebu City", "addressRegion": "Cebu", "addressCountry": "PH" },
+        "homeLocation": { "@type": "City", "name": "Cebu City" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cebu Technological University" },
+        "worksFor": { "@id": "https://www.genesisjr.com/#service" },
+        "knowsAbout": ["Full-Stack Web Development", "Next.js", "React", "Laravel", "PHP", "WordPress", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS", "UI/UX Design", "E-commerce", "Graphic Design"]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.genesisjr.com/#service",
+        "name": "Genesis Jr — Freelance Web Development",
+        "description": "Freelance full-stack web development in Cebu City: business websites, custom web applications and e-commerce built with Next.js, Laravel and WordPress.",
+        "url": "https://www.genesisjr.com",
+        "image": "https://www.genesisjr.com/Image/genesis.webp",
+        "email": "genesis.esdrilonjr@gmail.com",
+        "priceRange": "₱₱",
+        "founder": { "@id": "https://www.genesisjr.com/#person" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Cebu City", "addressRegion": "Cebu", "addressCountry": "PH" },
+        "areaServed": [{ "@type": "City", "name": "Cebu City" }, { "@type": "AdministrativeArea", "name": "Cebu" }, { "@type": "Country", "name": "Philippines" }],
+        "sameAs": ["https://www.linkedin.com/in/heeeeeeeeeeenesis/", "https://github.com/Sliceofbanana"],
+        "knowsAbout": ["Next.js", "Laravel", "WordPress", "React", "PostgreSQL", "E-commerce"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Web development services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom web applications", "url": "https://www.genesisjr.com/services/web-applications" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business websites", "url": "https://www.genesisjr.com/services/wordpress-cms" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce systems", "url": "https://www.genesisjr.com/services/e-commerce" } }
+          ]
+        }
+      }
+    ]
   }
 } -->
-        <!-- Hero ============================================================ -->
-        <section class="st-hero" aria-labelledby="hero-title">
-            <div class="container st-hero-grid">
-                <div class="st-hero-top st-mono">
-                    <span class="st-status"><span class="st-dot" aria-hidden="true"></span>Available for projects</span>
-                    <span class="st-hero-issue">Portfolio Vol. 03 / 2026</span>
+        <section class="lp-hero" aria-labelledby="hero-title">
+            <canvas class="lp-hero-grid-bg" aria-hidden="true"></canvas>
+            <div class="container lp-wrap">
+                <div class="lp-hero-grid">
+                    <div class="lp-hero-text">
+                        <p class="lp-status lp-in" style="--d: 0">
+                            <img src="{{ROOT}}Image/genesis.webp" alt="" width="40" height="40">
+                            <span><strong>Genesis Esdrilon Jr</strong><span class="lp-status-line"><span class="lp-status-dot" aria-hidden="true"></span>Available for new projects</span></span>
+                        </p>
+                        <h1 id="hero-title" class="lp-h1"><span class="lp-word"><span style="--d: 1">Web</span></span> <span class="lp-word"><span style="--d: 2">developer</span></span> <span class="lp-word"><span style="--d: 3">in</span></span> <span class="lp-word"><span class="lp-h1-accent" style="--d: 4">Cebu.</span></span></h1>
+                        <p class="lp-lead lp-in" style="--d: 5">I design and build full-stack websites and web systems: the interface, the front end, the back end and the database. Then I deploy them and keep them running.</p>
+                        <ul class="lp-stack lp-in" style="--d: 6" aria-label="Tools I use">
+                            <li>React</li><li>Next.js</li><li>TypeScript</li><li>Laravel</li><li>PHP</li><li>Prisma</li><li>PostgreSQL</li><li>MySQL</li><li>WordPress</li><li>Figma</li><li>Vercel</li>
+                        </ul>
+                        <div class="lp-actions lp-in" style="--d: 7">
+                            <a href="{{ROOT}}contact.html" class="lp-btn">Get a free quote</a>
+                            <a href="#work" class="lp-btn lp-btn--secondary">See my work</a>
+                        </div>
+                    </div>
+
+                    <div class="lp-show lp-in" style="--d: 4" data-showcase>
+                        <div class="lp-show-stage">
+                            <div class="lp-show-window">
+                                <div class="lp-show-bar">
+                                    <span class="lp-show-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <div class="lp-show-tabs" role="tablist" aria-label="Recent projects">
+                                        <button type="button" role="tab" id="tab-magis" aria-controls="show-magis" aria-selected="true">Magis Realty<span class="lp-show-progress" aria-hidden="true"></span></button>
+                                        <button type="button" role="tab" id="tab-mq" aria-controls="show-mq" aria-selected="false" tabindex="-1">MQ Printing<span class="lp-show-progress" aria-hidden="true"></span></button>
+                                        <button type="button" role="tab" id="tab-atms" aria-controls="show-atms" aria-selected="false" tabindex="-1">ATMS<span class="lp-show-progress" aria-hidden="true"></span></button>
+                                    </div>
+                                    <button type="button" class="lp-show-pause" aria-pressed="false" aria-label="Pause slideshow"><span aria-hidden="true"></span></button>
+                                </div>
+                                <div class="lp-show-panel" role="tabpanel" id="show-magis" aria-labelledby="tab-magis">
+                                    <div class="lp-show-url" aria-hidden="true">magisrealtyph.com</div>
+                                    <img src="{{ROOT}}Image/magis-home.jpg" alt="Magis Realty website home page" width="1600" height="1000" fetchpriority="high">
+                                    <div class="lp-show-info"><span><strong>Real estate website + agent portal</strong><span class="lp-show-meta">WordPress · PHP · MySQL · REST API</span></span><a class="lp-textlink" href="{{ROOT}}work/magis-realty.html">Case study <span aria-hidden="true">›</span></a></div>
+                                </div>
+                                <div class="lp-show-panel" role="tabpanel" id="show-mq" aria-labelledby="tab-mq" hidden>
+                                    <div class="lp-show-url" aria-hidden="true">mqprintsph.com</div>
+                                    <img src="{{ROOT}}Image/mq-2026.jpg" alt="MQ Printing Services website" width="1600" height="1000" loading="lazy">
+                                    <div class="lp-show-info"><span><strong>Website + online ordering system</strong><span class="lp-show-meta">WordPress · PHP · custom plugin · MySQL</span></span><a class="lp-textlink" href="{{ROOT}}work/mqprints.html">Case study <span aria-hidden="true">›</span></a></div>
+                                </div>
+                                <div class="lp-show-panel" role="tabpanel" id="show-atms" aria-labelledby="tab-atms" hidden>
+                                    <div class="lp-show-url" aria-hidden="true">atms · private operations platform</div>
+                                    <img src="{{ROOT}}Image/atms/portals.webp" alt="ATMS main dashboard showing all enterprise portals" width="1600" height="1000" loading="lazy">
+                                    <div class="lp-show-info"><span><strong>Operations platform for a tax firm</strong><span class="lp-show-meta">Next.js · TypeScript · Prisma · PostgreSQL</span></span><a class="lp-textlink" href="{{ROOT}}work/atms.html">Case study <span aria-hidden="true">›</span></a></div>
+                                </div>
+                            </div>
+                            <div class="lp-code" aria-hidden="true">
+                                <div class="lp-code-head"><span class="lp-code-file">listings.php</span><span class="lp-code-toast">✓ Deployed</span></div>
+                                <pre class="lp-code-body"><code></code><span class="lp-caret"></span></pre>
+                            </div>
+                        </div>
+                        <p class="lp-show-tag">Isko / CEB / PH · Think outside. Build beyond.</p>
+                    </div>
                 </div>
 
-                <h1 id="hero-title" class="st-hero-title">
-                    <span class="st-line"><span>Think</span></span>
-                    <span class="st-line"><span>Outside.</span></span>
-                    <span class="st-line st-line--shift"><span>Build</span></span>
-                    <span class="st-line st-line--shift"><span class="st-mark">Beyond.</span></span>
-                </h1>
+                <div class="lp-clients">
+                    <span class="lp-label">Clients</span>
+                    {{> clients}}
+                </div>
+            </div>
+        </section>
 
-                <figure class="st-hero-portrait">
-                    <img src="{{ROOT}}Image/genesis.webp" alt="Portrait of Genesis Esdrilon Jr" width="1080" height="1434" fetchpriority="high">
-                    <figcaption class="st-mono">GEJ / CEB / PH</figcaption>
-                </figure>
+        <section class="lp-section" id="work" aria-labelledby="work-title">
+            <div class="container lp-wrap">
+                <div class="lp-head">
+                    <h2 id="work-title" class="lp-h2">Recent work</h2>
+                    <p class="lp-head-sub">Websites and systems running for real businesses, with the numbers behind them.</p>
+                </div>
+                {{WORK_LIST}}
+                <a class="lp-textlink lp-more" href="{{ROOT}}work.html">All {{PROJECT_COUNT}} projects <span aria-hidden="true">›</span></a>
+            </div>
+        </section>
 
-                <div class="st-hero-foot">
-                    <p class="st-hero-lead">I turn ideas into meaningful digital experiences, systems, and products built to do more.</p>
-                    <dl class="st-hero-id st-mono">
-                        <div><dt>Name</dt><dd>Genesis Esdrilon Jr.</dd></div>
-                        <div><dt>Role</dt><dd>Creative Developer / Digital Solutions Builder</dd></div>
-                        <div><dt>Base</dt><dd>Cebu, Philippines</dd></div>
-                    </dl>
-                    <div class="st-actions">
-                        <a href="#work" class="st-btn st-btn--hot">Explore my work <span aria-hidden="true">↓</span></a>
-                        <a href="{{ROOT}}contact.html" class="st-btn st-btn--ghost">Let's talk</a>
+        <section class="lp-section" id="services" aria-labelledby="svc-title">
+            <div class="container lp-wrap">
+                <div class="lp-head">
+                    <h2 id="svc-title" class="lp-h2">What I build</h2>
+                    <p class="lp-head-sub">Three kinds of projects, each planned, designed, built and hosted by me.</p>
+                </div>
+                <div class="lp-bento">
+                    <a class="lp-svc lp-svc--site reveal" href="{{ROOT}}services/wordpress-cms.html">
+                        <div class="lp-viz lp-viz-site" aria-hidden="true">
+                            <div class="lp-mini-browser">
+                                <div class="lp-mini-bar"><i></i><i></i><i></i><span>yourbusiness.ph</span></div>
+                                <div class="lp-mini-page">
+                                    <span class="lp-sk lp-sk--nav"></span>
+                                    <span class="lp-sk lp-sk--h"></span>
+                                    <span class="lp-sk lp-sk--h2"></span>
+                                    <span class="lp-sk lp-sk--btn"></span>
+                                    <div class="lp-sk-row"><span></span><span></span><span></span></div>
+                                </div>
+                            </div>
+                            <div class="lp-serp">
+                                <span class="lp-serp-url">yourbusiness.ph</span>
+                                <span class="lp-serp-title">Your Business · Cebu City</span>
+                                <span class="lp-serp-line"></span>
+                            </div>
+                            <div class="lp-phone"><span class="lp-sk lp-sk--h"></span><span class="lp-sk lp-sk--img"></span><span class="lp-sk lp-sk--btn"></span></div>
+                        </div>
+                        <div class="lp-svc-body">
+                            <h3>Business websites</h3>
+                            <p>A site your team can edit, that loads fast on phones and shows up on Google.</p>
+                            <ul class="lp-svc-tags"><li>WordPress</li><li>Next.js</li><li>SEO setup</li></ul>
+                            <span class="lp-svc-cta">Learn more <span aria-hidden="true">›</span></span>
+                        </div>
+                    </a>
+
+                    <a class="lp-svc lp-svc--app reveal reveal-d1" href="{{ROOT}}services/web-applications.html">
+                        <div class="lp-viz lp-viz-app" aria-hidden="true">
+                            <div class="lp-dash">
+                                <div class="lp-dash-side"><span class="on"></span><span></span><span></span><span></span></div>
+                                <div class="lp-dash-main">
+                                    <div class="lp-dash-kpis"><span><b>Bookings</b><em></em></span><span><b>Clients</b><em></em></span></div>
+                                    <div class="lp-chart"><i style="--h: 40%"></i><i style="--h: 62%"></i><i style="--h: 48%"></i><i style="--h: 78%"></i><i style="--h: 66%"></i><i style="--h: 90%"></i><i style="--h: 72%"></i></div>
+                                </div>
+                            </div>
+                            <div class="lp-login"><span class="lp-login-lock"></span><span class="lp-sk lp-sk--field"></span><span class="lp-sk lp-sk--field"></span><span class="lp-sk lp-sk--btn"></span></div>
+                        </div>
+                        <div class="lp-svc-body">
+                            <h3>Web applications</h3>
+                            <p>Portals, booking systems and dashboards with logins and their own database.</p>
+                            <ul class="lp-svc-tags"><li>Laravel</li><li>Next.js</li><li>PostgreSQL</li></ul>
+                            <span class="lp-svc-cta">Learn more <span aria-hidden="true">›</span></span>
+                        </div>
+                    </a>
+
+                    <a class="lp-svc lp-svc--shop reveal reveal-d2" href="{{ROOT}}services/e-commerce.html">
+                        <div class="lp-viz lp-viz-shop" aria-hidden="true">
+                            <div class="lp-products">
+                                <span class="lp-product"><i></i><b></b><em></em></span>
+                                <span class="lp-product"><i></i><b></b><em></em></span>
+                                <span class="lp-product"><i></i><b></b><em></em></span>
+                            </div>
+                            <span class="lp-cart">Cart <b>3</b></span>
+                            <span class="lp-paid">✓ Order paid</span>
+                        </div>
+                        <div class="lp-svc-body">
+                            <h3>Online stores</h3>
+                            <p>Products, stock and orders, with payment by QR code or a payment gateway.</p>
+                            <ul class="lp-svc-tags"><li>WooCommerce</li><li>Next.js</li><li>Payments</li></ul>
+                            <span class="lp-svc-cta">Learn more <span aria-hidden="true">›</span></span>
+                        </div>
+                    </a>
+
+                    <div class="lp-included reveal">
+                        <h3>Every project includes</h3>
+                        <ul>
+                            <li><span class="lp-ico" aria-hidden="true">✎</span>Design in Figma first</li>
+                            <li><span class="lp-ico" aria-hidden="true">▢</span>Works on every phone</li>
+                            <li><span class="lp-ico" aria-hidden="true">⌕</span>Google-ready setup</li>
+                            <li><span class="lp-ico" aria-hidden="true">☁</span>Domain and hosting set up</li>
+                            <li><span class="lp-ico" aria-hidden="true">✓</span>Training for your team</li>
+                            <li><span class="lp-ico" aria-hidden="true">↻</span>Fixes after launch</li>
+                        </ul>
+                        <p class="lp-links">More on <a href="{{ROOT}}services.html">how I work</a> and <a href="{{ROOT}}rates.html">plans</a>.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Ticker ========================================================== -->
-        <div class="st-ticker" aria-hidden="true">
-            <div class="st-ticker-track">
-                <span>Websites</span><span>Systems</span><span>UI/UX</span><span>Full-stack</span><span>Deployment</span><span>Graphic design</span><span>Maintenance</span>
-                <span>Websites</span><span>Systems</span><span>UI/UX</span><span>Full-stack</span><span>Deployment</span><span>Graphic design</span><span>Maintenance</span>
-            </div>
-        </div>
-
-        <!-- Selected works ================================================== -->
-        <section class="st-section st-works" id="work" aria-labelledby="work-title">
-            <div class="container">
-                <header class="st-head reveal">
-                    <span class="st-mono st-kicker">(01) Selected works</span>
-                    <h2 id="work-title" class="st-h2">Built, shipped,<br>still running.</h2>
-                </header>
-
-                {{FEATURES}}
-
-                <div class="st-clients reveal">
-                    <span class="st-mono st-kicker">Clients</span>
-                    {{> clients}}
-                    <span class="st-mono st-kicker st-clients-sub">Brands I've worked on</span>
-                    {{> brands}}
-                </div>
-
-                <a class="st-more reveal" href="{{ROOT}}work.html">
-                    <span class="st-mono">Archive</span>
-                    <strong>All {{PROJECT_COUNT}} projects</strong>
-                    <span class="st-more-arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- Capabilities ==================================================== -->
-        <section class="st-section st-paper" id="capabilities" aria-labelledby="cap-title">
-            <div class="container">
-                <header class="st-head reveal">
-                    <span class="st-mono st-kicker">(02) Capabilities</span>
-                    <h2 id="cap-title" class="st-h2">Idea to live, one pair of hands.</h2>
-                </header>
-                <ol class="st-caps">
-                    <li class="st-cap reveal">
-                        <span class="st-cap-num st-mono">01</span>
-                        <h3 class="st-cap-title">Strategy</h3>
-                        <p>Understanding business needs, planning solutions, and defining project direction.</p>
-                        <span class="st-cap-tags st-mono">Discovery · Scope · Planning</span>
-                    </li>
-                    <li class="st-cap reveal">
-                        <span class="st-cap-num st-mono">02</span>
-                        <h3 class="st-cap-title">Design</h3>
-                        <p>Creating meaningful digital experiences, interfaces, and visual systems.</p>
-                        <span class="st-cap-tags st-mono">UI/UX · Figma · Brand</span>
-                    </li>
-                    <li class="st-cap reveal">
-                        <span class="st-cap-num st-mono">03</span>
-                        <h3 class="st-cap-title">Development</h3>
-                        <p>Building responsive, scalable, and functional web applications.</p>
-                        <span class="st-cap-tags st-mono">Next.js · Laravel · WordPress</span>
-                    </li>
-                    <li class="st-cap reveal">
-                        <span class="st-cap-num st-mono">04</span>
-                        <h3 class="st-cap-title">Deployment</h3>
-                        <p>Taking projects live, managing infrastructure, and maintaining systems.</p>
-                        <span class="st-cap-tags st-mono">Vercel · cPanel · Care plans</span>
-                    </li>
-                </ol>
-                <div class="st-cap-foot reveal">
-                    <a class="st-link st-link--dark" href="{{ROOT}}services.html">Services &amp; process <span aria-hidden="true">→</span></a>
-                    <a class="st-link st-link--dark" href="{{ROOT}}rates.html">Rates &amp; plans <span aria-hidden="true">→</span></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- About =========================================================== -->
-        <section class="st-section st-about" id="about" aria-labelledby="about-title">
-            <div class="container st-about-grid">
-                <figure class="st-about-photo reveal">
-                    <img src="{{ROOT}}Image/genesis.webp" alt="Genesis Esdrilon Jr" width="1080" height="1434" loading="lazy">
-                </figure>
-                <div class="st-about-body">
-                    <span class="st-mono st-kicker reveal">(03) About</span>
-                    <h2 id="about-title" class="st-h2 reveal">Not just the code.</h2>
-                    <p class="st-about-lead reveal">I'm a full-stack developer who works where design, technology and a real business problem meet. I sit with the people who'll use the thing, figure out what they actually need, then design it, build it, launch it and keep it running.</p>
-                    <ul class="st-chips st-mono reveal" aria-label="Experience">
-                        <li>Web development</li><li>Full-stack solutions</li><li>UI/UX design</li><li>WordPress</li><li>Digital systems</li><li>Project management</li><li>Deployment &amp; maintenance</li>
-                    </ul>
-                    <dl class="st-stats reveal">
-                        <div><dt class="st-mono">Screens in ATMS</dt><dd>146</dd></div>
-                        <div><dt class="st-mono">Projects shipped</dt><dd>{{PROJECT_COUNT}}</dd></div>
-                        <div><dt class="st-mono">Years building</dt><dd data-experience>2.5</dd></div>
-                    </dl>
-                    <a class="st-link reveal" href="{{ROOT}}about.html">More about me <span aria-hidden="true">→</span></a>
+        <section class="lp-section" id="about" aria-labelledby="about-title">
+            <div class="container lp-wrap">
+                <div class="lp-about">
+                    <figure class="lp-about-photo reveal">
+                        <img src="{{ROOT}}Image/genesis.webp" alt="Genesis Esdrilon Jr" width="1080" height="1434" loading="lazy">
+                        <figcaption>
+                            <span class="lp-chip-float lp-chip-float--a">Computer Engineering · CTU</span>
+                            <span class="lp-chip-float lp-chip-float--b"><span class="lp-status-dot" aria-hidden="true"></span>Cebu City, PH</span>
+                        </figcaption>
+                    </figure>
+                    <div class="lp-about-text">
+                        <h2 id="about-title" class="lp-h2 reveal">One developer, start to finish.</h2>
+                        <p class="reveal">I studied Computer Engineering at Cebu Technological University. Most of my clients are small and mid-sized businesses in Cebu that want one person to talk to, not an agency.</p>
+                        <dl class="lp-stats reveal">
+                            <div><dt>Years building</dt><dd><span data-experience>2.5</span></dd></div>
+                            <div><dt>Projects shipped</dt><dd>{{PROJECT_COUNT}}</dd></div>
+                            <div><dt>Person to talk to</dt><dd>1</dd></div>
+                        </dl>
+                        <ol class="lp-steps reveal">
+                            <li><b>Talk</b><span>I sit with the people who will use it.</span></li>
+                            <li><b>Design</b><span>You see every screen before code.</span></li>
+                            <li><b>Build</b><span>Front end, back end and database.</span></li>
+                            <li><b>Launch</b><span>Hosting, training and fixes after.</span></li>
+                        </ol>
+                        <a class="lp-textlink reveal" href="{{ROOT}}about.html">More about me <span aria-hidden="true">›</span></a>
+                    </div>
                 </div>
             </div>
         </section>
 
         {{TESTIMONIALS}}
 
-        <!-- Rates band ====================================================== -->
-        <a class="st-rates" href="{{ROOT}}rates.html">
-            <span class="container st-rates-inner">
-                <span class="st-mono">Rates</span>
-                <strong>Websites around ₱40,000 <span aria-hidden="true">/</span> Custom platforms ₱60,000+</strong>
-                <span class="st-rates-cta">See rates &amp; plans <span aria-hidden="true">→</span></span>
-            </span>
-        </a>
-
-        <!-- Contact: the back page ========================================== -->
-        <section class="st-section st-paper st-contact" id="contact" aria-labelledby="contact-title">
-            <div class="container">
-                <span class="st-mono st-kicker reveal">(04) Contact</span>
-                <h2 id="contact-title" class="st-contact-title reveal">Got something in mind?<br><span class="st-mark st-mark--ink">Let's make it real.</span></h2>
-                <div class="st-contact-grid reveal">
-                    <a class="st-email" href="mailto:genesis.esdrilonjr@gmail.com">genesis.esdrilonjr@gmail.com</a>
-                    <ul class="st-socials st-mono">
-                        <li><a href="https://www.linkedin.com/in/heeeeeeeeeeenesis/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://github.com/Sliceofbanana" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="{{ROOT}}contact.html">Project form <span aria-hidden="true">→</span></a></li>
-                    </ul>
-                    <div class="st-actions">
-                        <a href="{{ROOT}}contact.html" class="st-btn st-btn--ink">Start a project <span aria-hidden="true">→</span></a>
-                        <a href="{{ROOT}}rates.html" class="st-btn st-btn--outline">Request a quotation</a>
-                    </div>
-                </div>
-                <p class="st-colophon st-mono">Set in Anton, Space Grotesk &amp; IBM Plex Mono. Designed and built by hand in Cebu.</p>
-            </div>
-        </section>
+        {{> cta}}

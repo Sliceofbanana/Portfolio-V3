@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pages = ["", "work", "services"].flatMap((d) =>
+const pages = ["", "work", "services", "brand", "guides"].filter((d) => fs.existsSync(path.join(ROOT, d))).flatMap((d) =>
   fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".html")).map((f) => path.join(d, f))
 );
 
